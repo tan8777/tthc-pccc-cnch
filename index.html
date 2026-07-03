@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Niêm yết TTHC PCCC & CNCH</title>
+  <style>
+    :root {
+      --red:#b40000; --red2:#d42121; --gold:#ffcf40; --ink:#1b1b1b; --muted:#6b7280; --line:#e5e7eb; --bg:#fff7ed; --card:#ffffff; --green:#0d8a4c; --amber:#b7791f;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: Arial, Helvetica, sans-serif; background:linear-gradient(180deg,#fff7ed 0%,#fff 40%,#f8fafc 100%); color:var(--ink); }
+    header { background:linear-gradient(135deg,var(--red),#7f0000); color:white; padding:26px 18px 34px; border-bottom:7px solid var(--gold); position:relative; overflow:hidden; }
+    header:before { content:""; position:absolute; inset:auto -80px -130px auto; width:360px; height:360px; border-radius:50%; background:rgba(255,255,255,.08); }
+    .wrap { max-width:1180px; margin:0 auto; }
+    .topline { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+    .badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); padding:8px 12px; border-radius:999px; font-weight:700; }
+    h1 { margin:16px 0 10px; font-size:clamp(28px,5vw,54px); line-height:1.05; letter-spacing:.3px; text-transform:uppercase; }
+    .sub { font-size:clamp(15px,2.6vw,20px); opacity:.95; max-width:900px; line-height:1.45; }
+    .quick { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:-24px; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+    .stat b { display:block; font-size:30px; color:var(--red); }
+    .stat span { color:var(--muted); font-size:14px; }
+    main { padding:18px; }
+    .notice { margin:20px auto; background:#fff8e1; border:1px solid #f6d365; border-left:7px solid #d97706; border-radius:16px; padding:16px 18px; line-height:1.55; }
+    .notice b { color:#92400e; }
+    .tools { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:16px; display:grid; grid-template-columns: 1.3fr repeat(3, minmax(170px, .7fr)); gap:10px; align-items:center; position:sticky; top:0; z-index:5; box-shadow:0 8px 18px rgba(15,23,42,.05); }
+    input, select, button { width:100%; border:1px solid var(--line); border-radius:12px; padding:12px 13px; font-size:15px; background:white; }
+    button { cursor:pointer; font-weight:700; background:var(--red); color:white; border-color:var(--red); }
+    button.secondary { background:#111827; border-color:#111827; }
+    .layout { display:grid; grid-template-columns: 390px 1fr; gap:18px; margin-top:18px; }
+    .list { display:flex; flex-direction:column; gap:12px; }
+    .item { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px; cursor:pointer; box-shadow:0 8px 18px rgba(15,23,42,.04); transition:.18s; }
+    .item:hover, .item.active { transform:translateY(-1px); border-color:#fca5a5; box-shadow:0 12px 25px rgba(180,0,0,.10); }
+    .item h3 { margin:7px 0 8px; font-size:16px; line-height:1.35; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .chip { font-size:12px; padding:5px 8px; border-radius:999px; background:#f3f4f6; color:#374151; font-weight:700; }
+    .chip.ok { background:#e7f7ee; color:var(--green); }
+    .chip.stop { background:#fee2e2; color:#b91c1c; }
+    .chip.warn { background:#fff7ed; color:#9a3412; }
+    .detail { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:0; overflow:hidden; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+    .detail-head { padding:22px; background:linear-gradient(135deg,#fff,#fff7f7); border-bottom:1px solid var(--line); }
+    .detail-head h2 { margin:10px 0 0; color:var(--red); font-size:clamp(22px,3.2vw,34px); line-height:1.2; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:18px 22px 0; }
+    .box { border:1px solid var(--line); border-radius:16px; padding:15px; background:#fff; }
+    .box h4 { margin:0 0 8px; color:#991b1b; font-size:15px; display:flex; gap:8px; align-items:center; }
+    .box p { margin:0; line-height:1.6; color:#1f2937; white-space:pre-line; }
+    .wide { grid-column:1/-1; }
+    .actions { display:flex; gap:10px; padding:18px 22px 22px; flex-wrap:wrap; }
+    .actions a, .actions button { display:inline-flex; width:auto; padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:700; }
+    .actions a { background:#f3f4f6; color:#111827; border:1px solid var(--line); }
+    .docs { margin-top:22px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .doc-card { background:white; border:1px solid var(--line); border-radius:18px; padding:16px; }
+    .doc-card a { color:var(--red); font-weight:800; text-decoration:none; }
+    footer { color:#6b7280; text-align:center; padding:26px 12px 40px; }
+    .empty { text-align:center; padding:30px; color:#6b7280; background:white; border:1px dashed var(--line); border-radius:18px; }
+    @media (max-width:980px) { .quick {grid-template-columns:repeat(2,1fr)} .tools {grid-template-columns:1fr 1fr} .layout {grid-template-columns:1fr} .grid {grid-template-columns:1fr} }
+    @media (max-width:560px) { header {padding:22px 14px 30px} main {padding:12px} .quick,.tools,.docs {grid-template-columns:1fr} .detail-head,.grid,.actions {padding-left:14px;padding-right:14px} }
+    @media print {
+      body { background:white; } header,.tools,.list,.actions,footer,.docs,.notice { display:none !important; } main {padding:0} .layout { display:block; } .detail { box-shadow:none; border:0; } .grid { display:block; padding:0; } .box { break-inside:avoid; margin:0 0 10px; } .detail-head { padding:0 0 10px; } .chip { border:1px solid #999; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topline">
+        <div class="badge">🔥 CÔNG AN XÃ ĐĂK TÔ</div>
+        <div class="badge">Cập nhật theo QĐ 5461/QĐ-BCA-C07</div>
+      </div>
+      <h1>Niêm yết thủ tục hành chính PCCC & CNCH</h1>
+      <div class="sub">Tra cứu nhanh danh mục, thành phần hồ sơ, thời hạn giải quyết, cơ quan thực hiện và lưu ý dừng tiếp nhận một số thủ tục trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ.</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="quick">
+      <div class="stat"><b>9</b><span>Tổng số thủ tục theo danh mục</span></div>
+      <div class="stat"><b>3</b><span>Thủ tục dừng tiếp nhận từ 24/6/2026</span></div>
+      <div class="stat"><b>2</b><span>Thủ tục thực hiện tại cấp xã</span></div>
+      <div class="stat"><b>01</b><span>File web tĩnh up GitHub Pages</span></div>
+    </section>
+
+    <section class="notice">
+      <b>Lưu ý niêm yết:</b> Theo Thông báo của Công an tỉnh Quảng Ngãi, dừng tiếp nhận 03 TTHC từ 00h00’ ngày 24/6/2026 gồm: Kiểm tra công tác nghiệm thu về PCCC; Nghiệm thu về PCCC đối với công trình/phương tiện đã được thẩm duyệt nhưng chưa được chấp thuận nghiệm thu; Phục hồi hoạt động của cơ sở, phương tiện giao thông cơ giới, hộ gia đình và cá nhân. Các hồ sơ đã tiếp nhận trước đó được xử lý, trả kết quả trước 00h00’ ngày 01/7/2026.
+    </section>
+
+    <section class="tools">
+      <input id="q" type="search" placeholder="Nhập tên thủ tục, mẫu PC, cơ quan, phí..." />
+      <select id="level"><option value="">Tất cả cấp thực hiện</option><option>Cấp xã</option><option>Cấp tỉnh</option><option>Cấp trung ương</option></select>
+      <select id="status"><option value="">Tất cả trạng thái</option><option value="Đang">Đang thực hiện</option><option value="dừng">Đã dừng tiếp nhận</option><option value="Lưu ý">Có lưu ý thời hạn</option></select>
+      <button onclick="window.print()">In niêm yết</button>
+    </section>
+
+    <section class="layout">
+      <div>
+        <div id="list" class="list"></div>
+      </div>
+      <article id="detail" class="detail"></article>
+    </section>
+
+    <section class="docs">
+      <div class="doc-card"><b>Văn bản nguồn</b><br><a href="van-ban/QD5461_QD-BCA-C07_TTHC_PCCC_CNCH.pdf" target="_blank">Quyết định 5461/QĐ-BCA-C07 ngày 27/6/2025</a><p>Danh mục và nội dung TTHC lĩnh vực PCCC & CNCH.</p></div>
+      <div class="doc-card"><b>Thông báo địa phương</b><br><a href="van-ban/Thong_bao_dung_tiep_nhan_03_TTHC_PCCC_Quang_Ngai_2026.pdf" target="_blank">Thông báo dừng tiếp nhận 03 TTHC PCCC</a><p>Thông báo của Công an tỉnh Quảng Ngãi về dừng tiếp nhận, thực hiện một số TTHC PCCC & CNCH.</p></div>
+    </section>
+  </main>
+  <footer>Trang web tĩnh dùng để niêm yết, tra cứu và in danh mục thủ tục hành chính. Khi có văn bản mới, cần cập nhật lại dữ liệu trước khi niêm yết chính thức.</footer>
+
+  <script>
+    const DATA = [{"id": 1, "title": "Thẩm định thiết kế về phòng cháy chữa cháy", "status": "Đang thực hiện", "level": "Cấp trung ương, cấp tỉnh", "agency": "Cục Cảnh sát PCCC và CNCH; Phòng Cảnh sát PCCC và CNCH Công an cấp tỉnh", "methods": "Trực tiếp tại Bộ phận Một cửa; qua dịch vụ bưu chính; trực tuyến tại Cổng Dịch vụ công.", "documents": "Đối với công trình: Văn bản đề nghị thẩm định thiết kế về PCCC mẫu PC11; giấy tờ hợp pháp về đất đai hoặc văn bản chủ trương đầu tư/xây dựng; hồ sơ thiết kế kỹ thuật hoặc thiết kế bản vẽ thi công thể hiện nội dung PCCC; văn bản thẩm định thiết kế về PCCC của chủ đầu tư/chủ sở hữu công trình. Đối với phương tiện giao thông: Văn bản đề nghị thẩm định mẫu PC11; hồ sơ thiết kế kỹ thuật thể hiện yêu cầu PCCC.", "deadline": "10 ngày từ ngày nhận đủ hồ sơ hợp lệ đối với công trình thuộc dự án quan trọng quốc gia, dự án nhóm A; 06 ngày làm việc đối với phương tiện giao thông và các công trình còn lại.", "audience": "Người quyết định đầu tư, chủ đầu tư, chủ phương tiện, cơ quan, tổ chức, cá nhân trong hoạt động đầu tư xây dựng công trình, sản xuất, lắp ráp, đóng mới, hoán cải phương tiện giao thông.", "result": "Văn bản thẩm định thiết kế về PCCC mẫu PC12 hoặc văn bản trả lời nêu rõ lý do.", "fee": "Có, theo Điều 26 và Phụ lục Ia Thông tư 37/2025/TT-BCA ngày 15/5/2025.", "legal": "Nghị định 105/2025/NĐ-CP ngày 15/5/2025; Thông tư 36/TT-BCA ngày 15/5/2025.", "note": "Hồ sơ có thể là hồ sơ điện tử hoặc hồ sơ giấy và phải có xác nhận theo quy định."}, {"id": 2, "title": "Kiểm tra công tác nghiệm thu về phòng cháy chữa cháy", "status": "Đã dừng tiếp nhận từ 00h00 ngày 24/6/2026", "level": "Cấp trung ương, cấp tỉnh", "agency": "Cục Cảnh sát PCCC và CNCH; Phòng Cảnh sát PCCC và CNCH Công an cấp tỉnh", "methods": "Theo Quyết định 5461: trực tiếp, bưu chính hoặc trực tuyến. Tuy nhiên Thông báo Công an tỉnh Quảng Ngãi yêu cầu dừng tiếp nhận thủ tục này từ 00h00 ngày 24/6/2026.", "documents": "Theo Quyết định 5461: Văn bản đề nghị kiểm tra công tác nghiệm thu về PCCC mẫu PC15; báo cáo công tác nghiệm thu PCCC của chủ đầu tư/chủ sở hữu/chủ phương tiện kèm các biên bản nghiệm thu hoàn thành; bản vẽ hoàn công hệ thống PCCC, hệ thống điện phục vụ PCCC.", "deadline": "Theo Quyết định 5461: 05 ngày làm việc để tổ chức kiểm tra từ khi nhận đủ hồ sơ hợp lệ; 05 ngày làm việc từ ngày thông qua biên bản kiểm tra để ban hành văn bản chấp thuận hoặc trả lời. Hiện đã dừng tiếp nhận theo thông báo địa phương.", "audience": "Người quyết định đầu tư, chủ đầu tư, chủ phương tiện, cơ quan, tổ chức, cá nhân trong hoạt động đầu tư xây dựng công trình, sản xuất, lắp ráp, đóng mới, hoán cải phương tiện giao thông.", "result": "Văn bản chấp thuận kết quả nghiệm thu về PCCC mẫu PC17 hoặc văn bản trả lời nêu rõ lý do.", "fee": "Không.", "legal": "Nghị định 105/2025/NĐ-CP ngày 15/5/2025; Thông tư 36/TT-BCA ngày 15/5/2025; Thông báo dừng tiếp nhận TTHC lĩnh vực PCCC của Công an tỉnh Quảng Ngãi năm 2026.", "note": "Thủ tục thuộc nhóm 03 TTHC dừng tiếp nhận theo Thông báo của Công an tỉnh Quảng Ngãi."}, {"id": 3, "title": "Cấp Giấy phép lưu thông phương tiện PCCC, CNCH", "status": "Đang thực hiện", "level": "Cấp tỉnh", "agency": "Phòng Cảnh sát PCCC và CNCH Công an cấp tỉnh", "methods": "Trực tiếp tại Bộ phận Một cửa thuộc Phòng Cảnh sát PCCC và CNCH; qua dịch vụ bưu chính công ích; trực tuyến tại Cổng Dịch vụ công.", "documents": "Đối với phương tiện sản xuất, lắp ráp trong nước: Văn bản đề nghị cấp phép lưu thông mẫu PC20; kết quả thử nghiệm đúng tiêu chuẩn/quy chuẩn; giấy chứng nhận xuất xưởng; tài liệu kỹ thuật nếu có. Đối với phương tiện nhập khẩu: Văn bản đề nghị cấp phép mẫu PC20; chứng nhận chất lượng/kết quả thử nghiệm phù hợp tiêu chuẩn, quy chuẩn; giấy chứng nhận xuất xứ; tài liệu kỹ thuật nếu có.", "deadline": "05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.", "audience": "Cơ quan, tổ chức, cá nhân nhập khẩu, sản xuất, lắp ráp phương tiện PCCC, CNCH và vật liệu, cấu kiện ngăn cháy, chống cháy.", "result": "Giấy phép lưu thông phương tiện PCCC, CNCH mẫu PC21 hoặc văn bản trả lời nêu rõ lý do.", "fee": "Không.", "legal": "Nghị định 105/2025/NĐ-CP ngày 15/5/2025.", "note": "Áp dụng đối với phương tiện PCCC, CNCH sản xuất trong nước hoặc nhập khẩu."}, {"id": 4, "title": "Phục hồi hoạt động của cơ sở, phương tiện giao thông cơ giới, hộ gia đình và cá nhân", "status": "Đã dừng tiếp nhận từ 00h00 ngày 24/6/2026", "level": "Cấp tỉnh, cấp xã", "agency": "Theo Quyết định 5461: Phòng Cảnh sát PCCC và CNCH Công an cấp tỉnh; UBND cấp xã", "methods": "Theo Quyết định 5461: trực tiếp tại Bộ phận Một cửa Phòng Cảnh sát PCCC và CNCH; bưu chính công ích; trực tuyến. Tuy nhiên Thông báo Công an tỉnh Quảng Ngãi yêu cầu dừng tiếp nhận thủ tục này từ 00h00 ngày 24/6/2026.", "documents": "Theo Quyết định 5461: Bản chính văn bản đề nghị phục hồi hoạt động mẫu PC15.", "deadline": "Theo Quyết định 5461: 07 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ. Hiện đã dừng tiếp nhận theo thông báo địa phương.", "audience": "Chủ cơ sở, chủ phương tiện giao thông cơ giới, chủ hộ gia đình và cá nhân đã bị đình chỉ hoạt động, đáp ứng đủ điều kiện an toàn PCCC và muốn hoạt động trở lại.", "result": "Quyết định phục hồi hoạt động mẫu PC16 hoặc văn bản trả lời nêu rõ lý do.", "fee": "Không.", "legal": "Nghị định 136/2020/NĐ-CP; Nghị định 50/2024/NĐ-CP; Thông báo dừng tiếp nhận TTHC lĩnh vực PCCC của Công an tỉnh Quảng Ngãi năm 2026.", "note": "Thủ tục thuộc nhóm 03 TTHC dừng tiếp nhận theo Thông báo của Công an tỉnh Quảng Ngãi."}, {"id": 5, "title": "Thẩm duyệt thiết kế về PCCC đối với trường hợp điều chỉnh thiết kế trong quá trình thi công", "status": "Đang thực hiện theo danh mục chuyển tiếp", "level": "Cấp trung ương, cấp tỉnh", "agency": "Cục Cảnh sát PCCC và CNCH; Phòng Cảnh sát PCCC và CNCH Công an cấp tỉnh", "methods": "Trực tiếp tại Bộ phận Một cửa; qua dịch vụ bưu chính công ích; trực tuyến trên Cổng Dịch vụ công.", "documents": "Đối với thiết kế kỹ thuật hoặc thiết kế bản vẽ thi công: Bản chính văn bản đề nghị thẩm duyệt thiết kế PCCC mẫu PC06; bản chính dự toán xây dựng công trình; bản chính hồ sơ thiết kế kỹ thuật hoặc thiết kế bản vẽ thi công thể hiện nội dung yêu cầu về PCCC. Đối với phương tiện giao thông: Văn bản đề nghị thẩm duyệt mẫu PC06; dự toán tổng mức đầu tư phương tiện; hồ sơ thiết kế kỹ thuật thể hiện yêu cầu PCCC.", "deadline": "10 ngày đối với hồ sơ thiết kế kỹ thuật dự án, công trình quan trọng quốc gia, dự án/công trình nhóm A; 06 ngày làm việc đối với dự án, công trình còn lại và phương tiện giao thông cơ giới có yêu cầu đặc biệt về PCCC.", "audience": "Người quyết định đầu tư, chủ đầu tư, chủ phương tiện, cơ quan, tổ chức, cá nhân trong hoạt động đầu tư xây dựng công trình, sản xuất, lắp ráp, đóng mới, hoán cải phương tiện giao thông.", "result": "Văn bản thẩm duyệt thiết kế về PCCC mẫu PC09 hoặc văn bản trả lời nêu rõ lý do.", "fee": "Không.", "legal": "Nghị định 136/2020/NĐ-CP; Nghị định 50/2024/NĐ-CP; Nghị định 105/2025/NĐ-CP.", "note": "Áp dụng đối với công trình/phương tiện đã được cấp Giấy chứng nhận thẩm duyệt thiết kế nhưng chưa được chấp thuận kết quả nghiệm thu."}, {"id": 6, "title": "Nghiệm thu về PCCC đối với công trình, phương tiện đã được thẩm duyệt nhưng chưa được chấp thuận nghiệm thu", "status": "Đã dừng tiếp nhận từ 00h00 ngày 24/6/2026", "level": "Cấp trung ương, cấp tỉnh", "agency": "Cục Cảnh sát PCCC và CNCH; Phòng Cảnh sát PCCC và CNCH Công an cấp tỉnh", "methods": "Theo Quyết định 5461: trực tiếp, bưu chính công ích hoặc trực tuyến. Tuy nhiên Thông báo Công an tỉnh Quảng Ngãi yêu cầu dừng tiếp nhận thủ tục này từ 00h00 ngày 24/6/2026.", "documents": "Theo Quyết định 5461: Văn bản đề nghị kiểm tra kết quả nghiệm thu về PCCC mẫu PC11; báo cáo của chủ đầu tư/chủ phương tiện về tình hình kết quả thi công, kiểm tra, kiểm định, thử nghiệm và nghiệm thu hệ thống, thiết bị, giải pháp PCCC; bản vẽ hoàn công hệ thống PCCC và các hạng mục liên quan; văn bản nghiệm thu hoàn thành các hạng mục, hệ thống liên quan đến PCCC.", "deadline": "Theo Quyết định 5461: 10 ngày, trong đó 05 ngày làm việc từ khi nhận hồ sơ hợp lệ để tổ chức kiểm tra và 05 ngày làm việc từ khi lập biên bản kiểm tra để ra văn bản chấp thuận hoặc trả lời. Hiện đã dừng tiếp nhận theo thông báo địa phương.", "audience": "Người quyết định đầu tư, chủ đầu tư, chủ phương tiện, cơ quan, tổ chức, cá nhân trong hoạt động đầu tư xây dựng công trình, sản xuất, lắp ráp, đóng mới, hoán cải phương tiện giao thông theo phụ lục V Nghị định 50/2024/NĐ-CP.", "result": "Văn bản chấp thuận kết quả nghiệm thu về PCCC mẫu PC12 hoặc văn bản trả lời nêu rõ lý do.", "fee": "Không.", "legal": "Nghị định 136/2020/NĐ-CP; Nghị định 50/2024/NĐ-CP; Nghị định 105/2025/NĐ-CP; Thông báo dừng tiếp nhận TTHC lĩnh vực PCCC của Công an tỉnh Quảng Ngãi năm 2026.", "note": "Thủ tục thuộc nhóm 03 TTHC dừng tiếp nhận theo Thông báo của Công an tỉnh Quảng Ngãi."}, {"id": 7, "title": "Cấp Giấy chứng nhận kiểm định phương tiện phòng cháy và chữa cháy", "status": "Lưu ý: thực hiện tại cấp tỉnh đến hết ngày 30/6/2026 theo QĐ 5461", "level": "Cấp tỉnh", "agency": "Phòng Cảnh sát PCCC và CNCH Công an cấp tỉnh", "methods": "Trực tiếp tại Bộ phận Một cửa thuộc Phòng Cảnh sát PCCC và CNCH; qua dịch vụ bưu chính công ích; trực tuyến tại Cổng Dịch vụ công.", "documents": "Văn bản đề nghị cấp Giấy chứng nhận kiểm định phương tiện PCCC mẫu PC27; biên bản kiểm định phương tiện PCCC mẫu PC25 hoặc biên bản lấy mẫu phương tiện kiểm định mẫu PC28 tùy trường hợp; kết quả thử nghiệm/kiểm định của cơ quan, tổ chức nước ngoài nếu có; giấy chứng nhận xuất xứ hoặc xuất xưởng; giấy chứng nhận chất lượng nếu có; tài liệu kỹ thuật của phương tiện đề nghị kiểm định.", "deadline": "05 ngày làm việc kể từ ngày nhận đủ hồ sơ theo quy định.", "audience": "Cơ quan, tổ chức sản xuất, lắp ráp, hoán cải trong nước hoặc nhập khẩu phương tiện PCCC đã hoàn thành kiểm định.", "result": "Giấy chứng nhận kiểm định phương tiện PCCC mẫu PC29 và Tem kiểm định phương tiện PCCC hoặc văn bản trả lời nêu rõ lý do.", "fee": "Không thu phí cấp Giấy chứng nhận kiểm định; phí in và dán tem kiểm định theo Thông tư 02/2021/TT-BTC ngày 08/01/2021.", "legal": "Nghị định 136/2020/NĐ-CP; Nghị định 50/2024/NĐ-CP; theo danh mục Quyết định 5461 ghi thực hiện cấp tỉnh đến hết ngày 30/6/2026.", "note": "Cần kiểm tra lại tình trạng tiếp nhận thực tế sau ngày 30/6/2026 tại cơ quan có thẩm quyền."}, {"id": 8, "title": "Chế độ, chính sách đối với người được huy động, tham gia PCCC, CNCH chưa tham gia BHYT, BHXH mà bị tai nạn, bị thương", "status": "Đang thực hiện", "level": "Cấp xã", "agency": "Ủy ban nhân dân cấp xã", "methods": "Trực tiếp tại UBND cấp xã; qua dịch vụ bưu chính công ích; trực tuyến tại Cổng Dịch vụ công.", "documents": "Trường hợp hỗ trợ chi phí khám, chữa bệnh: Đơn đề nghị thanh toán chi phí khám bệnh, chữa bệnh mẫu PC21; hóa đơn thu tiền; giấy ra viện. Trường hợp đề nghị trợ cấp theo mức suy giảm khả năng lao động: Đơn đề nghị trợ cấp tai nạn mẫu PC22; giấy ra viện hoặc trích sao hồ sơ bệnh án/giấy chứng nhận thương tích; biên bản giám định mức suy giảm khả năng lao động của Hội đồng giám định y khoa cấp tỉnh hoặc tương đương trở lên. Thông tin đã kết nối, chia sẻ trên CSDL quốc gia/chuyên ngành thì cơ quan giải quyết khai thác trực tuyến, không yêu cầu nộp giấy.", "deadline": "05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.", "audience": "Người được huy động, người tham gia PCCC, CNCH hoặc người đại diện hợp pháp.", "result": "Quyết định chi trả kinh phí hỗ trợ khám bệnh, chữa bệnh, trợ cấp cho người bị tai nạn, bị thương hoặc văn bản trả lời nêu rõ lý do.", "fee": "Không.", "legal": "Nghị định 105/2025/NĐ-CP ngày 15/5/2025; Thông tư 36/TT-BCA ngày 15/5/2025.", "note": "Thủ tục cấp xã, phù hợp để niêm yết tại UBND xã/Công an xã để tuyên truyền, hướng dẫn người dân."}, {"id": 9, "title": "Chế độ, chính sách đối với người được huy động, tham gia PCCC, CNCH chưa tham gia BHXH bị chết", "status": "Đang thực hiện", "level": "Cấp xã", "agency": "Ủy ban nhân dân cấp xã", "methods": "Trực tiếp tại UBND cấp xã; qua dịch vụ bưu chính công ích; trực tuyến tại Cổng Dịch vụ công.", "documents": "Đơn đề nghị trợ cấp tiền tuất, tiền mai táng phí mẫu PC22; giấy chứng tử hoặc trích lục khai tử. Thông tin đã kết nối, chia sẻ trên CSDL quốc gia/chuyên ngành thì cơ quan giải quyết khai thác trực tuyến, không yêu cầu nộp giấy.", "deadline": "05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.", "audience": "Thân nhân người chưa tham gia BHXH hoặc người đã hưởng BHXH một lần bị chết do tham gia PCCC, CNCH hoặc bị chết trong thời gian điều trị lần đầu do tai nạn khi tham gia PCCC, CNCH.", "result": "Quyết định chi trả chế độ, chính sách hoặc văn bản trả lời nêu rõ lý do.", "fee": "Không.", "legal": "Nghị định 105/2025/NĐ-CP ngày 15/5/2025; Thông tư 36/TT-BCA ngày 15/5/2025.", "note": "Thủ tục cấp xã, cần hướng dẫn thân nhân chuẩn bị giấy tờ dân sự cơ bản."}];
+    const listEl = document.getElementById('list');
+    const detailEl = document.getElementById('detail');
+    const qEl = document.getElementById('q');
+    const levelEl = document.getElementById('level');
+    const statusEl = document.getElementById('status');
+    let currentId = 1;
+
+    function chipClass(status) {
+      const s = status.toLowerCase();
+      if (s.includes('dừng')) return 'stop';
+      if (s.includes('lưu ý')) return 'warn';
+      return 'ok';
+    }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function matches(p) {
+      const q = qEl.value.trim().toLowerCase();
+      const level = levelEl.value;
+      const status = statusEl.value.toLowerCase();
+      const hay = Object.values(p).join(' ').toLowerCase();
+      return (!q || hay.includes(q)) && (!level || p.level.includes(level)) && (!status || p.status.toLowerCase().includes(status));
+    }
+    function renderList() {
+      const rows = DATA.filter(matches);
+      if (!rows.length) { listEl.innerHTML = '<div class="empty">Không tìm thấy thủ tục phù hợp.</div>'; detailEl.innerHTML = ''; return; }
+      if (!rows.find(p=>p.id===currentId)) currentId = rows[0].id;
+      listEl.innerHTML = rows.map(p => `
+        <div class="item ${p.id===currentId?'active':''}" onclick="selectProc(${p.id})">
+          <div class="chips"><span class="chip">#${p.id}</span><span class="chip ${chipClass(p.status)}">${esc(p.status)}</span></div>
+          <h3>${esc(p.title)}</h3>
+          <div class="chips"><span class="chip">${esc(p.level)}</span></div>
+        </div>`).join('');
+      renderDetail(DATA.find(p=>p.id===currentId));
+    }
+    function row(title, text, cls='') { return `<div class="box ${cls}"><h4>${title}</h4><p>${esc(text)}</p></div>`; }
+    function renderDetail(p) {
+      if (!p) return;
+      detailEl.innerHTML = `
+        <div class="detail-head">
+          <div class="chips"><span class="chip">Thủ tục số ${p.id}</span><span class="chip ${chipClass(p.status)}">${esc(p.status)}</span><span class="chip">${esc(p.level)}</span></div>
+          <h2>${esc(p.title)}</h2>
+        </div>
+        <div class="grid">
+          ${row('🏢 Cơ quan thực hiện', p.agency)}
+          ${row('🧾 Cách thức thực hiện', p.methods)}
+          ${row('📁 Thành phần hồ sơ', p.documents, 'wide')}
+          ${row('⏱️ Thời hạn giải quyết', p.deadline)}
+          ${row('👥 Đối tượng thực hiện', p.audience)}
+          ${row('✅ Kết quả', p.result)}
+          ${row('💰 Phí, lệ phí', p.fee)}
+          ${row('⚖️ Căn cứ pháp lý', p.legal, 'wide')}
+          ${row('📌 Ghi chú', p.note, 'wide')}
+        </div>
+        <div class="actions">
+          <button onclick="window.print()">In thủ tục này</button>
+          <a href="van-ban/QD5461_QD-BCA-C07_TTHC_PCCC_CNCH.pdf" target="_blank">Mở QĐ 5461</a>
+          <a href="van-ban/Thong_bao_dung_tiep_nhan_03_TTHC_PCCC_Quang_Ngai_2026.pdf" target="_blank">Mở thông báo dừng tiếp nhận</a>
+        </div>`;
+    }
+    function selectProc(id) { currentId = id; renderList(); window.scrollTo({top:0, behavior:'smooth'}); }
+    [qEl, levelEl, statusEl].forEach(el => el.addEventListener('input', renderList));
+    renderList();
+  </script>
+</body>
+</html>

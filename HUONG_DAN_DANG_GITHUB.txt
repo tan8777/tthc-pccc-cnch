@@ -1,0 +1,13 @@
+HƯỚNG DẪN ĐĂNG WEB NIÊM YẾT TTHC PCCC & CNCH LÊN GITHUB PAGES
+
+1. Giải nén file ZIP này.
+2. Vào GitHub, tạo repository mới, ví dụ: tthc-pccc-cnch.
+3. Upload toàn bộ nội dung sau khi giải nén lên repository: index.html và thư mục van-ban.
+4. Vào Settings -> Pages.
+5. Source: Deploy from a branch; Branch: main; Folder: /root; bấm Save.
+6. Chờ 1-3 phút, link sẽ có dạng: https://tan8777.github.io/tthc-pccc-cnch/
+
+LƯU Ý:
+- Không upload riêng file ZIP, phải giải nén rồi upload các file bên trong.
+- File index.html phải nằm ngoài cùng, không nằm trong thư mục con.
+- Khi có văn bản mới, cần sửa nội dung trong index.html trước khi niêm yết chính thức.
